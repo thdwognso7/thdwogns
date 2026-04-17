@@ -33,16 +33,16 @@ const Home = () => {
       <section className="featured-posts">
         <h2 className="section-title">Latest Updates</h2>
         <div className="post-grid">
-          {[1, 2, 3].map((id) => (
-            <div key={id} className="post-card glass">
+          {recentPosts.map((post) => (
+            <Link to={`/post/${post.id}`} key={post.id} className="post-card glass">
               <div className="post-image-placeholder"></div>
               <div className="post-content">
-                <span className="post-tag">News</span>
-                <h3 className="post-title">Project Delta: The Future of High-End Gaming</h3>
-                <p className="post-desc">Exploring how next-gen hardware transforms the gaming landscape...</p>
-                <button className="read-more">READ MORE <span>→</span></button>
+                <span className="post-tag">{post.category}</span>
+                <h3 className="post-title">{post.title}</h3>
+                <p className="post-desc">{post.desc}</p>
+                <div className="read-more">READ MORE <span>→</span></div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </section>

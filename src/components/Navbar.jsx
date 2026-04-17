@@ -13,6 +13,7 @@ const Navbar = () => {
           <Link to="/tech">Tech</Link>
           <Link to="/games">Games</Link>
           <Link to="/about">About</Link>
+          <Link to="/write" className="write-link">Edit</Link>
         </div>
       </div>
       <style jsx>{`

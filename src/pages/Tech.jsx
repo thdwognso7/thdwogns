@@ -1,40 +1,43 @@
-import React from 'react';
+import { Link } from 'react-router-dom';
+import { posts } from '../data/posts';
 
 const Tech = () => {
+  const techPosts = posts.filter(p => !['Games'].includes(p.category));
+
   return (
     <div className="page-container fade-in">
       <div className="page-header container">
-        <h1 className="glow-text">HIGH-TECH <span>EXPLORATION</span></h1>
-        <p className="page-subtitle">Deep dives into computing hardware, software optimization, and the latest IT trends.</p>
+        <h1 className="glow-text">TECH <span>& CODING</span></h1>
+        <p className="page-subtitle">School coding lessons, personal tech exploration, and performance tips.</p>
       </div>
 
       <div className="container content-grid">
         <aside className="sidebar glass">
-          <h3>Categories</h3>
+          <h3>Recent Content</h3>
           <ul className="category-list">
-            <li className="active">All Topics</li>
-            <li>Hardware</li>
-            <li>Custom PC Builds</li>
-            <li>Software & Tools</li>
-            <li>AI & Computing</li>
+            <li className="active">All Topics ({techPosts.length})</li>
+            <li>Python</li>
+            <li>C Language</li>
+            <li>Web Development</li>
+            <li>Data Structures</li>
           </ul>
         </aside>
 
         <main className="main-content">
-          {[1, 2, 3].map((item) => (
-            <article key={item} className="tech-article glass">
+          {techPosts.sort((a,b) => b.id - a.id).map((post) => (
+            <article key={post.id} className="tech-article glass">
               <div className="article-meta">
-                <span className="date">April 5, 2026</span>
-                <span className="read-time">10 min read</span>
+                <span className="date">{post.date}</span>
+                <span className="read-time">{post.category}</span>
               </div>
-              <h2>Building the Ultimate 4K Gaming Machine: 2026 Edition</h2>
-              <p>Selecting the perfect components for a high-end workstation that doubles as a gaming powerhouse. From the latest RTX 50-series cards to DDR6 memory...</p>
+              <h2>{post.title}</h2>
+              <p>{post.desc}</p>
               <div className="article-footer">
                 <div className="tags">
-                  <span className="tag">#Hardware</span>
-                  <span className="tag">#PCBuild</span>
+                  <span className="tag">#Coding</span>
+                  <span className="tag">#Wonkwang</span>
                 </div>
-                <button className="read-more">CONTINUE READING</button>
+                <Link to={`/post/${post.id}`} className="read-more">CONTINUE READING</Link>
               </div>
             </article>
           ))}

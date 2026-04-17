@@ -1,6 +1,9 @@
-import React from 'react';
+import { Link } from 'react-router-dom';
+import { posts } from '../data/posts';
 
 const Games = () => {
+  const gamePosts = posts.filter(p => p.category === 'Games');
+
   return (
     <div className="page-container fade-in">
       <div className="page-header container">
@@ -9,28 +12,25 @@ const Games = () => {
       </div>
 
       <div className="container main-content">
-        <div className="featured-game glass">
-          <div className="game-overlay"></div>
-          <div className="game-info">
-            <span className="game-tag">Trending Now</span>
-            <h2>Elden Ring: Shadow of the Erdtree - Mastery Guide</h2>
-            <p>Exploring the vast new landscapes and conquering the new bosses with precision builds...</p>
-            <button className="read-more">SEE FULL GUIDE</button>
+        {gamePosts.length > 0 ? (
+          <div className="game-grid">
+            {gamePosts.map((post) => (
+              <Link to={`/post/${post.id}`} key={post.id} className="game-card glass">
+                <div className="game-thumb"></div>
+                <div className="game-card-content">
+                  <span className="rating">{post.date}</span>
+                  <h3>{post.title}</h3>
+                  <p>{post.desc}</p>
+                </div>
+              </Link>
+            ))}
           </div>
-        </div>
-
-        <div className="game-grid">
-          {[1, 2, 3, 4, 5, 6].map((i) => (
-            <div key={i} className="game-card glass">
-              <div className="game-thumb"></div>
-              <div className="game-card-content">
-                <span className="rating">9.5/10</span>
-                <h3>Game Title {i}: Advanced Mechanics</h3>
-                <p>A deep dive into the underlying physics and AI systems of the latest RPG hit...</p>
-              </div>
-            </div>
-          ))}
-        </div>
+        ) : (
+          <div className="glass" style={{ padding: '3rem', textAlign: 'center' }}>
+            <p>준비된 게임 포스트가 없습니다. 직접 작성해 보세요!</p>
+            <Link to="/write" className="read-more" style={{ marginTop: '2rem', display: 'inline-block' }}>WRITE NOW</Link>
+          </div>
+        )}
       </div>
 
       <style jsx>{`

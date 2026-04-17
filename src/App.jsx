@@ -5,6 +5,8 @@ import Home from './pages/Home';
 import Tech from './pages/Tech';
 import Games from './pages/Games';
 import About from './pages/About';
+import PostDetail from './pages/PostDetail';
+import Write from './pages/Write';
 
 const Footer = () => (
   <footer className="footer container glass">
@@ -44,6 +46,8 @@ function App() {
           <Route path="/tech" element={<Tech />} />
           <Route path="/games" element={<Games />} />
           <Route path="/about" element={<About />} />
+          <Route path="/post/:id" element={<PostDetail />} />
+          <Route path="/write" element={<Write />} />
         </Routes>
       </main>
       <Footer />
